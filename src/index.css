@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #060a14;
+    color: #e2e8f0;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  #root {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0d1526;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #1e3a5f;
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2a4f7c;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface border border-border rounded-lg shadow-panel;
+  }
+
+  .panel-header {
+    @apply px-4 py-3 border-b border-border flex items-center justify-between;
+  }
+
+  .panel-title {
+    @apply text-sm font-semibold text-slate-200 uppercase tracking-wider;
+  }
+
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+
+  .metric-value {
+    @apply text-2xl font-bold tabular-nums;
+  }
+
+  .metric-label {
+    @apply text-xs text-slate-500 uppercase tracking-wider mt-1;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  .badge-green {
+    @apply badge bg-emerald-500/10 text-emerald-400 border border-emerald-500/20;
+  }
+
+  .badge-amber {
+    @apply badge bg-amber-500/10 text-amber-400 border border-amber-500/20;
+  }
+
+  .badge-red {
+    @apply badge bg-red-500/10 text-red-400 border border-red-500/20;
+  }
+
+  .badge-blue {
+    @apply badge bg-blue-500/10 text-blue-400 border border-blue-500/20;
+  }
+
+  .badge-gray {
+    @apply badge bg-slate-700/50 text-slate-400 border border-slate-600/30;
+  }
+
+  .badge-violet {
+    @apply badge bg-violet-500/10 text-violet-400 border border-violet-500/20;
+  }
+
+  .kbd {
+    @apply inline-flex items-center px-1.5 py-0.5 rounded text-xs font-mono bg-surface-3 border border-border text-slate-400;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-2 px-3 py-2 rounded text-sm font-medium transition-all duration-150 cursor-pointer select-none;
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-blue-500/15 text-blue-400 border border-blue-500/20;
+  }
+
+  .nav-item-inactive {
+    @apply nav-item text-slate-400 hover:bg-surface-2 hover:text-slate-200;
+  }
+
+  .data-row {
+    @apply flex items-center gap-3 py-2 px-3 border-b border-border/50 hover:bg-surface-2 transition-colors duration-100 cursor-pointer;
+  }
+
+  .glow-text-blue {
+    @apply text-blue-400;
+    text-shadow: 0 0 20px rgba(0, 170, 255, 0.5);
+  }
+
+  .glow-text-green {
+    @apply text-emerald-400;
+    text-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+  }
+
+  .glow-text-amber {
+    @apply text-amber-400;
+    text-shadow: 0 0 20px rgba(255, 170, 0, 0.4);
+  }
+
+  .glow-text-red {
+    @apply text-red-400;
+    text-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-white/5 border border-white/10;
+  }
+}
+
+@layer utilities {
+  .text-xxs {
+    font-size: 0.65rem;
+    line-height: 1rem;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid #0ea5e9;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
