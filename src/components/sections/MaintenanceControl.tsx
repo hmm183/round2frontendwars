@@ -1,4 +1,4 @@
-import React, { useState, useMemo, memo, useCallback } from 'react';
+import { useState, useMemo, memo, useCallback } from 'react';
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
 } from 'recharts';
@@ -168,7 +168,10 @@ const RepairTimelineChart = memo(function RepairTimelineChart({ data }: RepairTi
               tickLine={false}
             />
             <Tooltip
-              formatter={(value: number) => [`${value.toFixed(1)} hrs`, 'Avg Resolution']}
+              formatter={(value: unknown) => {
+                const numericValue = typeof value === 'number' ? value : Number(value) || 0;
+                return [`${numericValue.toFixed(1)} hrs`, 'Avg Resolution'];
+              }}
               contentStyle={{
                 background: '#0d1526',
                 border: '1px solid #1e3a5f',

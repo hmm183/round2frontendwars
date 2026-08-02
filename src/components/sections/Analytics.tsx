@@ -1,9 +1,9 @@
-import React, { useState, useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useAppStore, getIndexMaps } from '../../store';
 import { cn, formatCurrency, sum, average } from '../../lib/utils';
 import { TrendingUp, DollarSign, BarChart3, Users } from 'lucide-react';
 import {
-  ComposedChart, AreaChart, Area, BarChart, Bar, PieChart, Pie, Cell,
+  ComposedChart, Area, BarChart, Bar, PieChart, Pie, Cell,
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Line,
 } from 'recharts';
 import type { BaggageStatus } from '../../types';
@@ -95,7 +95,13 @@ const RevenueHourlyChart = React.memo(function RevenueHourlyChart({ retail, time
             <XAxis dataKey="hour" tick={{ fill: '#64748b', fontSize: 9 }} axisLine={false} tickLine={false} interval={3} />
             <YAxis yAxisId="left" tick={{ fill: '#64748b', fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={v => `$${(v / 1000).toFixed(0)}k`} />
             <YAxis yAxisId="right" orientation="right" tick={{ fill: '#64748b', fontSize: 9 }} axisLine={false} tickLine={false} />
-            <Tooltip contentStyle={tooltipStyle} formatter={(v: unknown, name: string) => [name === 'revenue' ? `$${Number(v).toLocaleString()}` : v, name === 'revenue' ? 'Revenue' : 'Transactions']} />
+            <Tooltip contentStyle={tooltipStyle} formatter={(v: unknown, name: unknown) => {
+              const valueText = typeof v === 'number' || typeof v === 'string'
+                ? `${v}`
+                : '0';
+              const label = name === 'revenue' ? 'Revenue' : 'Transactions';
+              return [name === 'revenue' ? `$${Number(v).toLocaleString()}` : valueText, label];
+            }} />
             <Area yAxisId="left" type="monotone" dataKey="revenue" stroke="#10b981" fill="url(#emeraldGrad)" strokeWidth={2} />
             <Line yAxisId="right" type="monotone" dataKey="count" stroke="#0ea5e9" strokeWidth={1.5} dot={false} />
           </ComposedChart>
@@ -136,7 +142,11 @@ const TerminalRevenuePie = React.memo(function TerminalRevenuePie({ retail }: Te
               paddingAngle={3}
               dataKey="revenue"
               nameKey="terminal"
-              label={({ terminal, percent }) => `${terminal} ${((percent as number) * 100).toFixed(0)}%`}
+              label={({ terminal, percent }: { terminal?: string; percent?: number }) => {
+                const labelText = terminal ?? 'Unknown';
+                const pct = typeof percent === 'number' ? percent : 0;
+                return `${labelText} ${((pct) * 100).toFixed(0)}%`;
+              }}
               labelLine={false}
             >
               {data.map((_, i) => <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
@@ -223,7 +233,7 @@ const AirlineOnTimeChart = React.memo(function AirlineOnTimeChart({ flights }: A
             <XAxis dataKey="airline" tick={{ fill: '#64748b', fontSize: 8, dy: 8 }} axisLine={false} tickLine={false} angle={-25} textAnchor="end" />
             <YAxis yAxisId="left" tick={{ fill: '#64748b', fontSize: 9 }} axisLine={false} tickLine={false} domain={[0, 100]} tickFormatter={v => `${v}%`} />
             <YAxis yAxisId="right" orientation="right" tick={{ fill: '#64748b', fontSize: 9 }} axisLine={false} tickLine={false} />
-            <Tooltip contentStyle={tooltipStyle} formatter={(v: unknown, name: string) => [name === 'onTimeRate' ? `${v}%` : `${v} min`, name === 'onTimeRate' ? 'On-Time %' : 'Avg Delay']} />
+            <Tooltip contentStyle={tooltipStyle} formatter={(v: unknown, name: unknown) => [name === 'onTimeRate' ? `${v}%` : `${v} min`, name === 'onTimeRate' ? 'On-Time %' : 'Avg Delay']} />
             <Bar yAxisId="left" dataKey="onTimeRate" fill="#10b981" radius={[3, 3, 0, 0]} name="onTimeRate" />
             <Line yAxisId="right" type="monotone" dataKey="avgDelay" stroke="#ef4444" strokeWidth={1.5} dot={{ r: 2, fill: '#ef4444' }} name="avgDelay" />
           </ComposedChart>

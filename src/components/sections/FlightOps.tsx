@@ -4,7 +4,6 @@ import { useShallow } from 'zustand/react/shallow';
 import { useAppStore, getIndexMaps } from '../../store';
 import { VirtualTable } from '../ui/VirtualTable';
 import { DetailPanel } from '../ui/DetailPanel';
-import { StatusBadge } from '../ui/StatusBadge';
 import { formatTime, cn } from '../../lib/utils';
 import {
   Search,
@@ -66,7 +65,7 @@ function FlightStatusBadge({ status }: { status: FlightStatus }) {
 
 const col = createColumnHelper<Flight>();
 
-const columns: ColumnDef<Flight, unknown>[] = [
+const columns: ColumnDef<Flight, any>[] = [
   col.accessor('flight_id', {
     header: 'Flight ID',
     size: 90,
@@ -126,7 +125,7 @@ const columns: ColumnDef<Flight, unknown>[] = [
 
 // ─── FlightDetailPanel ────────────────────────────────────────────────────────
 
-function FlightDetailPanel({ flightId, onClose }: { flightId: string; onClose: () => void }) {
+function FlightDetailPanel({ flightId, onClose: _onClose }: { flightId: string; onClose: () => void }) {
   const { data, pinnedFlightIds, pinFlight, unpinFlight } = useAppStore(useShallow(s => ({
     data: s.data,
     pinnedFlightIds: s.pinnedFlightIds,
